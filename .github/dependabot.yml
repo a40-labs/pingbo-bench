@@ -1,0 +1,26 @@
+# Weekly patch-only updates, one grouped PR per ecosystem. Minor and major bumps are ignored;
+# security fixes come from agent-ops' CVE patch routine. a40-labs/.github: docs/dependabot-patch-updates.md
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: ["/"]
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Europe/London }
+    open-pull-requests-limit: 2
+    groups:
+      patch:
+        patterns: ["*"]
+        update-types: [patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-minor, version-update:semver-major]
+  - package-ecosystem: npm
+    directories: ["/"]
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Europe/London }
+    open-pull-requests-limit: 2
+    groups:
+      patch:
+        patterns: ["*"]
+        update-types: [patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-minor, version-update:semver-major]
